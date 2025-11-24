@@ -1,0 +1,41 @@
+databaseChangeLog:
+  - changeSet:
+      id: 01-create-users-table
+      author: akrotov
+      changes:
+        - createTable:
+            tableName: users
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+                  remarks: Primary key
+              - column:
+                  name: name
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+                  remarks: User full name
+              - column:
+                  name: email
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+                  remarks: User email address
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+                  remarks: User creation timestamp
+        - createIndex:
+            tableName: users
+            indexName: idx_user_email
+            unique: true
+            columns:
+              - column:
+                  name: email
